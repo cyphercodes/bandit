@@ -91,7 +91,7 @@ class IssueTests(testtools.TestCase):
         issue_g = _get_issue_instance()
         issue_g.test = "ZZZZ"
 
-        issue_h = issue_a
+        issue_h = _get_issue_instance()
         issue_h.lineno = 12345
 
         # positive tests
@@ -114,8 +114,8 @@ class IssueTests(testtools.TestCase):
         # plugin name doesn't match
         self.assertNotEqual(issue_a, issue_g)
 
-        # line number doesn't match but should pass because we don't test that
-        self.assertEqual(issue_a, issue_h)
+        # line number doesn't match
+        self.assertNotEqual(issue_a, issue_h)
 
     @mock.patch("linecache.getline")
     def test_get_code(self, getline):

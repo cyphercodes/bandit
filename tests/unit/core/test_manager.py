@@ -361,6 +361,27 @@ class ManagerTests(testtools.TestCase):
             ),
         )
 
+        issue_d = self._get_issue_instance()
+        issue_d.fname = "file1.py"
+        issue_d.lineno = 2
+
+        # the same issue text in the same file at a new line is not covered
+        # by the baseline issue
+        self.assertEqual(
+            [issue_d],
+            manager._compare_baseline_results([issue_a], [issue_d]),
+        )
+
+        issue_e = self._get_issue_instance()
+        issue_e.fname = "file1.py"
+
+        # matching must consume baseline entries by count, not by membership;
+        # one baseline entry should not suppress duplicate current results
+        self.assertEqual(
+            [issue_e],
+            manager._compare_baseline_results([issue_a], [issue_a, issue_e]),
+        )
+
     def test_find_candidate_matches(self):
         issue_a = self._get_issue_instance()
         issue_b = self._get_issue_instance()

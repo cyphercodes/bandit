@@ -435,7 +435,18 @@ def _compare_baseline_results(baseline, results):
     :param results: Current list of issues
     :return: List of unmatched issues
     """
-    return [a for a in results if a not in baseline]
+    unmatched = []
+    remaining_baseline = list(baseline)
+
+    for result in results:
+        for index, baseline_issue in enumerate(remaining_baseline):
+            if result == baseline_issue:
+                del remaining_baseline[index]
+                break
+        else:
+            unmatched.append(result)
+
+    return unmatched
 
 
 def _find_candidate_matches(unmatched_issues, results_list):

@@ -122,14 +122,15 @@ class Issue:
         )
 
     def __eq__(self, other):
-        # if the issue text, severity, confidence, and filename match, it's
-        # the same issue from our perspective
+        # if the issue text, severity, confidence, filename, and line number
+        # match, it's the same issue from our perspective
         match_types = [
             "text",
             "severity",
             "cwe",
             "confidence",
             "fname",
+            "lineno",
             "test",
             "test_id",
         ]
